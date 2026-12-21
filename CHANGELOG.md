@@ -1,9 +1,14 @@
+# Change history
+
+## v2.0.6, 2026-12-21
+
+- List Zen Cart 2.1.1 and 2.2.3 explicitly in the manifest. Retain plugin ID 1678.
+- Check registration of all three admin display hooks in the automated tests. Checkout, saved messages and print output are unchanged.
+
 ## v2.0.5
 
 - Fixed saved gift messages missing from invoices and packing slips.
 - Added standard print observers without core edits. Existing order messages, configured labels, line breaks, and other observers' output are preserved.
-
-# Change history
 
 ## v2.0.4, 2026-09-09
 

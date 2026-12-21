@@ -21,11 +21,16 @@ function zen_output_string_protected(string $value): string {
 function check(bool $ok, string $message): void {
     if (!$ok) { throw new RuntimeException($message); }
 }
-require dirname(__DIR__) . '/files/zc_plugins/CheckoutGiftMessage/v2.0.5/admin/includes/classes/observers/auto.checkout_gift_message_admin.php';
+require dirname(__DIR__) . '/files/zc_plugins/CheckoutGiftMessage/v2.0.6/admin/includes/classes/observers/auto.checkout_gift_message_admin.php';
 $db = new TestDatabase();
 $observer = new zcObserverCheckoutGiftMessageAdmin();
 $source = null;
-foreach ($observer->events as $event) {
+foreach ([
+    'NOTIFY_ADMIN_ORDERS_CONTENT_UNDER_PRODUCTS',
+    'NOTIFY_ADMIN_ORDERS_INVOICE_ADDITIONAL_DATA_BOTTOM',
+    'NOTIFY_ADMIN_ORDERS_PACKINGSLIP_ADDITIONAL_DATA_BOTTOM',
+] as $event) {
+    check(in_array($event, $observer->events, true), "Missing registration for $event");
     $params = $event === 'NOTIFY_ADMIN_ORDERS_CONTENT_UNDER_PRODUCTS' ? ['oID' => 42] : '42';
     $output = false;
     $observer->update($source, $event, $params, $output);
