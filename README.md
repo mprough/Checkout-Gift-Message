@@ -69,6 +69,8 @@ The plugin adds a nullable `gift_message` text column to the Zen Cart `orders` t
 
 ## Support and license
 
+[Checkout Gift Message support thread #207588](https://www.zen-cart.com/threads/207588) on the Zen Cart forum.
+
 Maintained by Melanie Prough, [PRO-Webs, Inc.](https://pro-webs.net/). Report bugs through the [PRO-Webs helpdesk](https://prowebsinc.zohodesk.com/portal/en/newticket).
 
 Free distribution is provided under GPL 2.0 without warranty. Installation, configuration, customization, and compatibility work for third party checkout replacements are not included.
