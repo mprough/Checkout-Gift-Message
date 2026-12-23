@@ -1,5 +1,11 @@
 # Change history
 
+## v2.0.8, 2026-12-23
+
+- Save the latest payment-page gift message during AJAX card confirmation, including edits, a cleared field and orders without shipping.
+- Show the gift message in the in-page confirmation step.
+- Place the editor next to checkout controls in Responsive Classic and after comments in One Page Checkout.
+
 ## v2.0.7, 2026-12-22
 
 - Keep checkout buttons still during clicks and taps. Keep the message available after validation errors and One Page Checkout address changes.

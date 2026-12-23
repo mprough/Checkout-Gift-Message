@@ -4,6 +4,10 @@ Checkout Gift Message adds a configurable message field to Zen Cart checkout wit
 
 Download [Checkout Gift Message from the Zen Cart Plugins Library](https://www.zen-cart.com/plugins/checkout-gift-message-vb1678).
 
+## Version 2.0.8
+
+This release keeps the latest gift message when an on-site payment module opens confirmation on the payment page. Shoppers can add, correct or clear the message before placing an order. Leave PA-DSS Ajax Checkout enabled.
+
 ## Features
 
 - Custom field name
@@ -23,7 +27,7 @@ Download [Checkout Gift Message from the Zen Cart Plugins Library](https://www.z
 - Zen Cart 2.0.0, 2.0.1 and 2.0.2 with the PHP versions supported by that Zen Cart branch
 - Zen Cart 2.1.x including 2.1.1 with the PHP versions supported by that Zen Cart branch
 - Zen Cart 2.2.x including 2.2.3 with the PHP versions supported by that Zen Cart branch
-- PHP 8.0 through PHP 8.5 within those Zen Cart limits. PHP 8.6 is an additional compatibility test on Zen Cart 2.2.3.
+- PHP 8.0 through PHP 8.5 within those Zen Cart limits. PHP 8.6 was also tested on the listed 2.x builds. The Zen Cart 2.2.0 test used the alpha build. Use a PHP version supported by your store.
 - One Page Checkout, including OPC guest checkout
 - Standard Zen Cart checkout, including guest checkout
 
@@ -32,7 +36,7 @@ Download [Checkout Gift Message from the Zen Cart Plugins Library](https://www.z
 1. Back up the store files and database.
 2. Copy the contents of `files` to the store root.
 3. In admin, open Modules, Plugin Manager.
-4. Install Checkout Gift Message v2.0.7.
+4. Install Checkout Gift Message v2.0.8.
 5. Open Configuration, Customer Details to set the field name, directions, placeholder, and maximum length.
 
 The installer adds the `gift_message` column only when it is absent. A legacy installation is detected through that existing column, and its order data is left intact.
@@ -51,9 +55,9 @@ The configured maximum is enforced in the browser and again on the server. Line 
 
 ## Upgrade
 
-To upgrade from v2.0.0 through v2.0.6, upload the contents of `files/` to the store root and select **Upgrade** in Plugin Manager. Do not uninstall first. Existing settings and saved order messages are preserved.
+To upgrade from v2.0.0 through v2.0.7, upload the contents of `files/` to the store root and select **Upgrade** in Plugin Manager. Do not uninstall first. Existing settings and saved order messages are preserved.
 
-For a legacy v1.1 installation, remove the old loose files by comparing them with the [legacy v1.1 files on GitHub](https://github.com/mprough/Checkout-Gift-Message/tree/main/legacy/v1.1). Do not copy the archived legacy files into a current store. Install v2.0.7 through Plugin Manager. The new package uses observers and the existing database column.
+For a legacy v1.1 installation, remove the old loose files by comparing them with the [legacy v1.1 files on GitHub](https://github.com/mprough/Checkout-Gift-Message/tree/main/legacy/v1.1). Do not copy the archived legacy files into a current store. Install v2.0.8 through Plugin Manager. The new package uses observers and the existing database column.
 
 ## Uninstall
 
