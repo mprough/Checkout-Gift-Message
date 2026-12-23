@@ -53,7 +53,7 @@ $db = new TestDatabase();
 $_SESSION = [];
 $_POST = ['checkout_gift_message' => "  1234567890EXTRA  "];
 
-require dirname(__DIR__) . '/files/zc_plugins/CheckoutGiftMessage/v2.0.6/catalog/includes/classes/observers/auto.checkout_gift_message.php';
+require dirname(__DIR__) . '/files/zc_plugins/CheckoutGiftMessage/v2.0.7/catalog/includes/classes/observers/auto.checkout_gift_message.php';
 $observer = new zcObserverCheckoutGiftMessage();
 $nothing = null;
 $current_page_base = 'checkout_one';
@@ -62,12 +62,28 @@ $observer->update($nothing, 'NOTIFY_HTML_HEAD_END');
 $checkoutScript = ob_get_clean();
 assertTrue(str_contains($checkoutScript, 'checkoutGiftMessage'), 'Checkout field script did not render.');
 assertTrue(str_contains($checkoutScript, "comments.insertAdjacentElement('afterend', buildEditor())"), 'OPC comments placement is missing.');
-assertTrue(str_contains($checkoutScript, 'hideForCheckoutTransition'), 'Checkout transition hiding is missing.');
-assertTrue(str_contains($checkoutScript, "window.addEventListener('beforeunload'"), 'Page transition hiding is missing.');
+foreach (['pointerdown', 'mousedown', 'touchstart', 'beforeunload'] as $event) {
+    assertTrue(!str_contains($checkoutScript, "addEventListener('$event'"), 'Premature transition on ' . $event);
+}
+foreach (['pagehide', 'pageshow'] as $event) {
+    assertTrue(str_contains($checkoutScript, "window.addEventListener('$event'"), 'Missing transition event ' . $event);
+}
 assertTrue(str_contains($checkoutScript, 'checkout-gift-message-transition'), 'Transition CSS guard is missing.');
 
 $observer->update($nothing, 'NOTIFY_HEADER_START_CHECKOUT_SHIPPING');
 assertTrue($_SESSION['checkout_gift_message'] === '1234567890', 'Server length enforcement failed.');
+
+foreach ([
+    ["I <3  A\\B", "I <3  A\\B"],
+    ["1234\r\n56789", "1234\n56789"],
+    ["bad\xff", "bad\u{FFFD}"],
+    [[], ''],
+    ['1234567890', '1234567890'],
+] as [$input, $expected]) {
+    $_POST['checkout_gift_message'] = $input;
+    $observer->update($nothing, 'NOTIFY_HEADER_START_CHECKOUT_PAYMENT');
+    assertTrue($_SESSION['checkout_gift_message'] === $expected, 'Checkout message capture failed.');
+}
 
 $ordersId = 42;
 $observer->update($nothing, 'NOTIFY_ORDER_DURING_CREATE_ADDED_ORDER_HEADER', [], $ordersId);

@@ -1,5 +1,12 @@
 # Change history
 
+## v2.0.7, 2026-12-22
+
+- Keep checkout buttons still during clicks and taps. Keep the message available after validation errors and One Page Checkout address changes.
+- Preserve punctuation, backslashes and internal spacing. Count line breaks consistently and replace malformed UTF-8 before saving.
+- Use 500 characters when the configured limit is blank or invalid.
+- Update installation for Zen Cart 2.0.0 and list 2.0.2 explicitly.
+
 ## v2.0.6, 2026-12-21
 
 - List Zen Cart 2.1.1 and 2.2.3 explicitly in the manifest. Retain plugin ID 1678.

@@ -2,7 +2,7 @@
 
 Checkout Gift Message adds a configurable message field to Zen Cart checkout without replacing core files or template files. It supports standard checkout, guest checkout, and One Page Checkout (OPC), including physical and virtual orders.
 
-Production package: [Checkout-Gift-Message-v2.0.6.zip](https://raw.githubusercontent.com/mprough/Checkout-Gift-Message/main/releases/Checkout-Gift-Message-v2.0.6.zip)
+Download [Checkout Gift Message from the Zen Cart Plugins Library](https://www.zen-cart.com/plugins/checkout-gift-message-vb1678).
 
 ## Features
 
@@ -20,10 +20,10 @@ Production package: [Checkout-Gift-Message-v2.0.6.zip](https://raw.githubusercon
 
 ## Compatibility
 
-- Zen Cart 2.0.x with the PHP versions supported by that Zen Cart branch
+- Zen Cart 2.0.0, 2.0.1 and 2.0.2 with the PHP versions supported by that Zen Cart branch
 - Zen Cart 2.1.x including 2.1.1 with the PHP versions supported by that Zen Cart branch
 - Zen Cart 2.2.x including 2.2.3 with the PHP versions supported by that Zen Cart branch
-- PHP 8.0 through PHP 8.5 within those Zen Cart limits
+- PHP 8.0 through PHP 8.5 within those Zen Cart limits. PHP 8.6 is an additional compatibility test on Zen Cart 2.2.3.
 - One Page Checkout, including OPC guest checkout
 - Standard Zen Cart checkout, including guest checkout
 
@@ -32,7 +32,7 @@ Production package: [Checkout-Gift-Message-v2.0.6.zip](https://raw.githubusercon
 1. Back up the store files and database.
 2. Copy the contents of `files` to the store root.
 3. In admin, open Modules, Plugin Manager.
-4. Install Checkout Gift Message v2.0.6.
+4. Install Checkout Gift Message v2.0.7.
 5. Open Configuration, Customer Details to set the field name, directions, placeholder, and maximum length.
 
 The installer adds the `gift_message` column only when it is absent. A legacy installation is detected through that existing column, and its order data is left intact.
@@ -47,13 +47,13 @@ Open Configuration, Customer Details after installation.
 - Set the textarea placeholder
 - Set the maximum entry length from 1 through 5,000 characters
 
-The configured maximum is enforced in the browser and again on the server. Saved messages appear during checkout review, in order email, in the admin order display, and on invoices and packing slips. Print output preserves line breaks and safely escapes message text. Custom print replacements must retain the standard Zen Cart additional-data notifiers.
+The configured maximum is enforced in the browser and again on the server. Line breaks count as one character. A blank or invalid limit defaults to 500. Leading and trailing whitespace is trimmed. Saved messages appear during checkout review, in order email, in the admin order display, and on invoices and packing slips. Print output preserves line breaks and safely escapes message text. Custom print replacements must retain the standard Zen Cart additional-data notifiers.
 
 ## Upgrade
 
-To upgrade from v2.0.0 through v2.0.5, upload the contents of `files/` to the store root and select **Upgrade** in Plugin Manager. Do not uninstall first. Existing settings and saved order messages are preserved.
+To upgrade from v2.0.0 through v2.0.6, upload the contents of `files/` to the store root and select **Upgrade** in Plugin Manager. Do not uninstall first. Existing settings and saved order messages are preserved.
 
-For a legacy v1.1 installation, remove the old loose files by comparing them with `legacy/v1.1`. Do not copy the archived legacy files into a current store. Install v2.0.6 through Plugin Manager. The new package uses observers and the existing database column.
+For a legacy v1.1 installation, remove the old loose files by comparing them with the [legacy v1.1 files on GitHub](https://github.com/mprough/Checkout-Gift-Message/tree/main/legacy/v1.1). Do not copy the archived legacy files into a current store. Install v2.0.7 through Plugin Manager. The new package uses observers and the existing database column.
 
 ## Uninstall
 
