@@ -1,6 +1,6 @@
-# Checkout Gift Message 2.0.8 regression checklist
+# Checkout Gift Message 2.0.9 regression checklist
 
-Use isolated test stores with test accounts, mail delivery disabled and offline payments. Keep PA-DSS Ajax Checkout on. Confirm the plugin upgrades from 2.0.7 through Plugin Manager. Match the deployed plugin files to the archive.
+Use isolated test stores with test accounts, mail delivery disabled and offline payments. Repeat with PA-DSS Ajax Checkout on and off. Confirm the plugin upgrades from both 2.0.7 and 2.0.8 through Plugin Manager. Match the deployed plugin files to the archive.
 
 ## Browser tests
 
@@ -16,7 +16,7 @@ On Responsive Classic and ZCA Bootstrap, start each order with a new browser ses
 | One Page Checkout, signed in | The editor stays beside comments and the order retains the message. |
 | One Page Checkout, guest | Submit guest details and address, wait for recalculation, add text and verify the guest order. |
 
-For each on-site card case, require a successful AJAX prepareConfirmation response. A full-page fallback cannot count as an AJAX pass. Complete orders using a local test payment module that collects synthetic data on-site and has no gateway. Separately test the bundled Authorize.net AIM module through AJAX confirmation. Check the revised text on screen and in the PHP session, then stop before payment processing.
+With AJAX enabled for an on-site card case, require a successful AJAX prepareConfirmation response. A full-page fallback cannot count as an AJAX pass. Complete orders using a local test payment module that collects synthetic data on-site and has no gateway. Separately test the bundled Authorize.net AIM module through AJAX confirmation. Check the revised text on screen and in the PHP session, then stop before payment processing.
 
 ## Repeatable repository tests
 

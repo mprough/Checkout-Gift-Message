@@ -1,5 +1,11 @@
 # Change history
 
+## v2.0.9, 2026-12-24
+
+- Keep the hidden gift message out of confirmation forms that submit to other origins. Keep the shopper's review visible.
+- Prefer the checkout submit control when custom layouts put a coupon button after Continue.
+- List stable Zen Cart releases and clarify the AJAX checkout guidance.
+
 ## v2.0.8, 2026-12-23
 
 - Save the latest payment-page gift message during AJAX card confirmation, including edits, a cleared field and orders without shipping.

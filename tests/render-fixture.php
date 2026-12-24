@@ -4,4 +4,4 @@ const IS_ADMIN_FLAG = false, CHECKOUT_GIFT_MESSAGE_STATUS='true', CHECKOUT_GIFT_
 $giftMessageMaxLength=500;
 $current_page_base=$argv[1];
 $_SESSION=['checkout_gift_message'=>'earlier'];
-require dirname(__DIR__) . '/files/zc_plugins/CheckoutGiftMessage/v2.0.8/catalog/includes/modules/checkout_gift_message.php';
+require dirname(__DIR__) . '/files/zc_plugins/CheckoutGiftMessage/v2.0.9/catalog/includes/modules/checkout_gift_message.php';

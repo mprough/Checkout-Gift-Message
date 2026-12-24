@@ -21,7 +21,7 @@ function zen_output_string_protected(string $value): string {
 function check(bool $ok, string $message): void {
     if (!$ok) { throw new RuntimeException($message); }
 }
-require dirname(__DIR__) . '/files/zc_plugins/CheckoutGiftMessage/v2.0.8/admin/includes/classes/observers/auto.checkout_gift_message_admin.php';
+require dirname(__DIR__) . '/files/zc_plugins/CheckoutGiftMessage/v2.0.9/admin/includes/classes/observers/auto.checkout_gift_message_admin.php';
 $db = new TestDatabase();
 $observer = new zcObserverCheckoutGiftMessageAdmin();
 $source = null;
